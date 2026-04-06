@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="De_Brandstrategist helps founders and businesses close the gap between how they're seen and how they deserve to be seen. Brand strategy, positioning, and perception rebuilt from the ground up.">
+    <meta name="keywords" content="brand strategy, positioning, brand perception, brand consultant, brand expert">
+    <meta name="author" content="De_Brandstrategist">
+    <title>De_Brandstrategist | Brand Strategy, Positioning & Perception</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0F4D3A;
+            --secondary: #1F7A5C;
+            --dark-bg: #0A1F1A;
+            --light-bg: #EDE9E6;
+            --text: #1A1A1A;
+            --accent: #C6A96B;
+            --white: #FFFFFF;
+            --gray-light: #F5F3F0;
+            --gray-medium: #9A9A9A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background-color: var(--light-bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .preloader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        .preloader-progress {
+            width: 0;
+            height: 100%;
+            background: var(--accent);
+            animation: loading 1.5s ease forwards;
+        }
+
+        @keyframes loading {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .navbar.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar.scrolled .nav-links a {
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--dark-bg) !important;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--white);
+            color: var(--primary) !important;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled .mobile-toggle span {
+            background: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--primary) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(198,169,107,0.1)"/></svg>');
+            background-size: 50px 50px;
+            opacity: 0.5;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            opacity: 0;
+            transform: translateY(40px);
+            animation: heroFadeIn 1s ease 1.8s forwards;
+        }
+
+        @keyframes heroFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(198, 169, 107, 0.2);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(198, 169, 107, 0.3);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 600;
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--dark-bg);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(198, 169, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .hero-image {
+            position: relative;
+            opacity: 0;
+            transform: translateX(40px);
+            animation: heroImageIn 1s ease 2s forwards;
+        }
+
+        @keyframes heroImageIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.25rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 5%;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 1.25rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            color: var(--gray-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: var(--white);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .problem-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.75rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .problem-content p {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .problem-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .problem-list li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .problem-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .problem-image {
+            position: relative;
+        }
+
+        .problem-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(15, 77, 58, 0.15);
+        }
+
+        .problem-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .problem-accent-box {
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 280px;
+            box-shadow: 0 15px 40px rgba(15, 77, 58, 0.3);
+        }
+
+        .problem-accent-box p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--light-bg);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-experience-badge {
+            position: absolute;
+            top: 30px;
+            right: -20px;
+            background: var(--accent);
+            color: var(--dark-bg);
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(198, 169, 107, 0.3);
+        }
+
+        .about-experience-badge .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .about-experience-badge .label {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.75rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .about-content p {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .about-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .about-feature-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--white);
+        }
+
+        .about-feature h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .about-feature p {
+            font-size: 0.9rem;
+            color: var(--gray-medium);
+            margin: 0;
+        }
+
+        /* Framework Section */
+        .framework-section {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .framework-section .section-badge {
+            background: rgba(198, 169, 107, 0.2);
+            color: var(--accent);
+        }
+
+        .framework-section .section-title {
+            color: var(--white);
+        }
+
+        .framework-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .framework-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .framework-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .framework-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .framework-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-10px);
+        }
+
+        .framework-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .framework-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        .framework-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .framework-card h4 {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .framework-card p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 20px 60px rgba(15, 77, 58, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--white);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-for {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .service-features li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--secondary);
+            border-radius: 50%;
+        }
+
+        .service-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .service-link:hover {
+            color: var(--accent);
+        }
+
+        .service-link svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .service-link:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* Who Section */
+        .who-section {
+            background: var(--light-bg);
+        }
+
+        .who-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .who-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        .who-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .who-card.not-for h3 {
+            color: var(--gray-medium);
+        }
+
+        .who-list {
+            list-style: none;
+        }
+
+        .who-list li {
+            padding: 1rem 0;
+            padding-left: 2.5rem;
+            position: relative;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .who-list li:last-child {
+            border-bottom: none;
+        }
+
+        .who-list li::before {
+            position: absolute;
+            left: 0;
+            top: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .who-card.for-you .who-list li::before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .who-card.not-for .who-list li::before {
+            content: '✗';
+            color: #CC4444;
+            font-weight: bold;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: var(--dark-bg);
+            color: var(--white);
+        }
+
+        .testimonials-section .section-badge {
+            background: rgba(198, 169, 107, 0.2);
+            color: var(--accent);
+        }
+
+        .testimonials-section .section-title {
+            color: var(--white);
+        }
+
+        .testimonials-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .testimonial-quote {
+            font-size: 2.5rem;
+            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--dark-bg);
+        }
+
+        .testimonial-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-info p {
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></svg>');
+            background-size: 100px 100px;
+            animation: rotateBg 60s linear infinite;
+        }
+
+        @keyframes rotateBg {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .cta-section .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+            padding: 1.25rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .cta-section .btn-primary:hover {
+            background: var(--accent);
+            color: var(--dark-bg);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--light-bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info > p {
+            color: var(--text);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--white);
+        }
+
+        .contact-item-content h4 {
+            font-size: 0.9rem;
+            color: var(--gray-medium);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-item-content p,
+        .contact-item-content a {
+            font-size: 1.05rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .contact-item-content a:hover {
+            color: var(--accent);
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--white);
+        }
+
+        .contact-form-wrapper {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(15, 77, 58, 0.1);
+        }
+
+        .contact-form-wrapper h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form-wrapper > p {
+            color: var(--gray-medium);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(15, 77, 58, 0.1);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background: var(--light-bg);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.25rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(15, 77, 58, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-bg);
+            color: var(--white);
+            padding: 5rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand .logo {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-tagline {
+            color: var(--accent);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .footer-column h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+        }
+
+        .footer-social svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--white);
+        }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-delay-1 { transition-delay: 0.1s; }
+        .animate-delay-2 { transition-delay: 0.2s; }
+        .animate-delay-3 { transition-delay: 0.3s; }
+        .animate-delay-4 { transition-delay: 0.4s; }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .back-to-top svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--white);
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 1;
+            }
+
+            .hero-image {
+                order: 0;
+                margin-bottom: 2rem;
+            }
+
+            .hero-description {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .framework-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 350px;
+                height: 100vh;
+                background: var(--dark-bg);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transition: right 0.4s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                color: var(--white);
+                font-size: 1.25rem;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .mobile-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .mobile-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .mobile-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            section {
+                padding: 5rem 5%;
+            }
+
+            .section-title {
+                font-size: 2.25rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: center;
+            }
+
+            .stat-item {
+                text-align: center;
+            }
+
+            .problem-grid,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .problem-accent-box {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                margin-top: 2rem;
+            }
+
+            .about-experience-badge {
+                right: 20px;
+            }
+
+            .framework-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .who-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .cta-section h2 {
+                font-size: 2.25rem;
+            }
+        }
+
+        /* Form Success Message */
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        .form-success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .form-success-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--white);
+        }
+
+        .form-success h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-success p {
+            color: var(--gray-medium);
+        }
+
+        .contact-form.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-logo">De_Brandstrategist</div>
+        <div class="preloader-bar">
+            <div class="preloader-progress"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo">De_Brandstrategist</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#framework">Method</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#testimonials">Results</a></li>
+                <li><a href="#contact" class="nav-cta">Book a Call</a></li>
+            </ul>
+            <div class="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">Brand Strategy & Positioning</span>
+                <h1>Your Brand Is Visible. But Is It <span>Valued?</span></h1>
+                <p class="hero-description">I help founders, experts, and ambitious businesses close the gap between how they're seen and how they deserve to be seen so they stop competing and start being chosen.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">
+                        Book a Brand Audit
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#services" class="btn-secondary">See How I Work</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Brands Repositioned</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Client Satisfaction</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10x</div>
+                        <div class="stat-label">ROI Average</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-wrapper">
+                    <img src="de_brandstrategist.jpeg" alt="De_Brandstrategist - Brand Strategy Expert">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="section-container">
+            <div class="problem-grid">
+                <div class="problem-content animate-on-scroll">
+                    <span class="section-badge">The Real Problem</span>
+                    <h2>The Problem Isn't Your Content. It's Your Position.</h2>
+                    <p>You're posting. You're showing up. You're doing the work. You've invested in your skills, refined your craft, and built something real. But despite all of that effort, something still feels off.</p>
+                    <ul class="problem-list">
+                        <li>The wrong clients keep finding you while the right ones scroll past</li>
+                        <li>People respect you but don't see you as premium, so they negotiate your prices</li>
+                        <li>Your brand looks like a hundred others in your space</li>
+                        <li>You know you operate at a higher level, but your presence doesn't reflect it</li>
+                        <li>Opportunities keep going to people who aren't better than you, just better positioned</li>
+                        <li>You're getting attention but not the right kind of attention</li>
+                        <li>Competitors with less experience are perceived as more authoritative</li>
+                    </ul>
+                    <p><strong>This isn't a content problem. It's a perception problem.</strong> And perception is built or rebuilt with strategy.</p>
+                </div>
+                <div class="problem-image animate-on-scroll animate-delay-2">
+                    <div class="problem-image-wrapper">
+                        <img src="de_brandstrategist.jpeg" alt="Brand Strategy Consultation">
+                    </div>
+                    <div class="problem-accent-box">
+                        <p>"Positioning is the invisible force that makes everything else work. When it's broken, everything else breaks with it."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-image animate-on-scroll">
+                    <div class="about-image-wrapper">
+                        <img src="de_brandstrategist.jpeg" alt="De_Brandstrategist Portrait">
+                    </div>
+                    <div class="about-experience-badge">
+                        <span class="number">10+</span>
+                        <span class="label">Years Experience</span>
+                    </div>
+                </div>
+                <div class="about-content animate-on-scroll animate-delay-2">
+                    <span class="section-badge">About Me</span>
+                    <h2>I Don't Build Brands. I Reposition Them.</h2>
+                    <p>Most people in branding start with design. I started with a question: Why do some brands with average products dominate their markets, while brilliant ones stay invisible?</p>
+                    <p>The answer was never about aesthetics. It wasn't about content frequency. It wasn't about algorithms or trends. <strong>It was about positioning.</strong></p>
+                    <p>The brands that win are the ones that control how they're perceived. They know exactly who they're for, what they stand for, and why they're the only logical choice.</p>
+                    <p>I'm De_Brandstrategist, and I help brands stop being overlooked and start being <strong>inevitable.</strong></p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            </div>
+                            <div>
+                                <h4>Strategic Thinking</h4>
+                                <p>Deep analysis that reveals positioning opportunities</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                            <div>
+                                <h4>Proven Results</h4>
+                                <p>Track record of transforming brand perception</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                            </div>
+                            <div>
+                                <h4>Custom Approach</h4>
+                                <p>Tailored strategies for your unique situation</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            </div>
+                            <div>
+                                <h4>Honest Assessment</h4>
+                                <p>Clear feedback on what's working and what's not</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Framework Section -->
+    <section class="framework-section" id="framework">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-badge">The Process</span>
+                <h2 class="section-title">The Brand Elevation Method</h2>
+                <p class="section-subtitle">Every engagement follows a proven strategic process built to take brands from overlooked to undeniable.</p>
+            </div>
+            <div class="framework-grid">
+                <div class="framework-card animate-on-scroll">
+                    <div class="framework-number">01</div>
+                    <h3>AUDIT</h3>
+                    <h4>See the truth. No blind spots.</h4>
+                    <p>I conduct a full-spectrum brand audit: your messaging, your digital presence, your audience perception, your competitive landscape. No assumptions. Just clarity on where you actually stand.</p>
+                </div>
+                <div class="framework-card animate-on-scroll animate-delay-1">
+                    <div class="framework-number">02</div>
+                    <h3>ARCHITECT</h3>
+                    <h4>Design the position.</h4>
+                    <p>Based on the audit, I build your strategic brand blueprint: your positioning, your narrative, your messaging hierarchy, your content direction. This is the foundation everything else is built on.</p>
+                </div>
+                <div class="framework-card animate-on-scroll animate-delay-2">
+                    <div class="framework-number">03</div>
+                    <h3>ALIGN</h3>
+                    <h4>Make it real.</h4>
+                    <p>We restructure your digital presence, refine your communication, and align every element of your brand with the authority and trust you want to project. Nothing is left to chance.</p>
+                </div>
+                <div class="framework-card animate-on-scroll animate-delay-3">
+                    <div class="framework-number">04</div>
+                    <h3>AMPLIFY</h3>
+                    <h4>Own the space.</h4>
+                    <p>With your position locked in, I provide the strategic roadmap for sustained visibility: the kind that builds reputation, not just reach. The goal isn't to make you louder. It's to make you magnetic.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-badge">Services</span>
+                <h2 class="section-title">Strategic Engagements Built to Reposition Your Brand</h2>
+                <p class="section-subtitle">I don't sell packages. I solve positioning problems. Every engagement is tailored, strategic, and designed to create a measurable shift.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </div>
+                    <h3>Brand Audit & Clarity Session</h3>
+                    <p class="service-for">For brands that sense something is off but can't pinpoint what.</p>
+                    <p>A complete diagnostic of where your brand currently stands, what's working, what's broken, and exactly what needs to change for you to be perceived at the level you deserve.</p>
+                    <ul class="service-features">
+                        <li>Full audit of your current brand presence</li>
+                        <li>Perception gap identification</li>
+                        <li>Recorded strategy session</li>
+                        <li>Written Brand Clarity Report</li>
+                        <li>Timeline: 5-7 business days</li>
+                    </ul>
+                    <a href="#contact" class="service-link">
+                        Book a Brand Audit
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="service-card animate-on-scroll animate-delay-1">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    </div>
+                    <h3>Full Brand Repositioning</h3>
+                    <p class="service-for">For founders ready to rebuild their brand from the strategic level up.</p>
+                    <p>A complete strategic foundation that tells the market exactly who you are, who you serve, and why you're the only real choice. This is deep strategy work that rebuilds your positioning from scratch.</p>
+                    <ul class="service-features">
+                        <li>Deep-dive brand audit</li>
+                        <li>Brand positioning strategy</li>
+                        <li>Messaging framework</li>
+                        <li>Content direction guide</li>
+                        <li>Two strategy calls + 30 days support</li>
+                        <li>Timeline: 3-4 weeks</li>
+                    </ul>
+                    <a href="#contact" class="service-link">
+                        Apply for Repositioning
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="service-card animate-on-scroll animate-delay-2">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <h3>Executive Brand Build</h3>
+                    <p class="service-for">For professionals and thought leaders who need their personal brand positioned at the level of their expertise.</p>
+                    <p>You become the person people refer to, recommend, and seek out, not because you post the most, but because your positioning is airtight.</p>
+                    <ul class="service-features">
+                        <li>Personal brand audit</li>
+                        <li>Positioning strategy</li>
+                        <li>Professional narrative development</li>
+                        <li>LinkedIn profile restructuring</li>
+                        <li>Thought leadership direction</li>
+                        <li>Timeline: 2-3 weeks</li>
+                    </ul>
+                    <a href="#contact" class="service-link">
+                        Apply for Executive Build
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="service-card animate-on-scroll animate-delay-3">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Ongoing Strategic Advisory</h3>
+                    <p class="service-for">For brands and founders who want a strategist in their corner long-term.</p>
+                    <p>Your brand stays sharp, relevant, and consistently positioned as your business evolves. Think of me as your strategic sounding board.</p>
+                    <ul class="service-features">
+                        <li>Monthly strategy calls</li>
+                        <li>Ongoing messaging and positioning review</li>
+                        <li>Content direction and brand alignment checks</li>
+                        <li>Priority access for questions</li>
+                        <li>Timeline: Monthly retainer</li>
+                    </ul>
+                    <a href="#contact" class="service-link">
+                        Inquire About Advisory
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who Section -->
+    <section class="who-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-badge">Ideal Clients</span>
+                <h2 class="section-title">Is This Right For You?</h2>
+                <p class="section-subtitle">My work is most effective with a specific type of client. Here's how to know if we're a fit.</p>
+            </div>
+            <div class="who-grid">
+                <div class="who-card for-you animate-on-scroll">
+                    <h3>This Is For You If...</h3>
+                    <ul class="who-list">
+                        <li>You've outgrown your current brand but haven't rebuilt it yet</li>
+                        <li>You're an expert in your field but your online presence doesn't reflect that</li>
+                        <li>You're attracting the wrong clients or opportunities</li>
+                        <li>You know your value but struggle to communicate it clearly</li>
+                        <li>You're ready to stop blending in and start leading your category</li>
+                        <li>You want to be positioned as the premium choice, not just another option</li>
+                        <li>You're preparing for a pivot or major brand evolution</li>
+                        <li>You're building a personal brand that matches your professional credibility</li>
+                    </ul>
+                </div>
+                <div class="who-card not-for animate-on-scroll animate-delay-2">
+                    <h3>This Is NOT For You If...</h3>
+                    <ul class="who-list">
+                        <li>You're looking for a logo designer or social media manager</li>
+                        <li>You want quick hacks instead of strategic foundations</li>
+                        <li>You're not willing to invest in how your brand is perceived</li>
+                        <li>You think branding is just about looking good</li>
+                        <li>You're not ready to be specific about who you serve</li>
+                        <li>You're expecting me to do the work without your involvement</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-badge">Results</span>
+                <h2 class="section-title">What Happens When Positioning Is Right</h2>
+                <p class="section-subtitle">When your brand is positioned with precision, the transformation isn't subtle. It's undeniable.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Before working with De_Brandstrategist, I had a brand that looked fine but said nothing. After the repositioning, everything changed: the quality of inquiries, the confidence in my pricing, the way people introduced me to others.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JM</div>
+                        <div class="testimonial-info">
+                            <h4>James Mitchell</h4>
+                            <p>Founder, Tech Startup</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll animate-delay-1">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">I thought I needed better content. Turns out I needed a better position. De_Brandstrategist saw exactly what was off and rebuilt my entire narrative. Within weeks, I was attracting partnerships I'd been chasing for months.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SK</div>
+                        <div class="testimonial-info">
+                            <h4>Sarah Kennedy</h4>
+                            <p>Business Consultant</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll animate-delay-2">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Working with De_Brandstrategist isn't like hiring a consultant. It's like getting a mirror held up to your brand and finally seeing what everyone else sees, then fixing it at the root. The ROI has been tenfold.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MT</div>
+                        <div class="testimonial-info">
+                            <h4>Michael Torres</h4>
+                            <p>Agency Owner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="section-container">
+            <div class="cta-content animate-on-scroll">
+                <h2>Ready to Be Seen Differently?</h2>
+                <p>The brands that get chosen aren't the ones that shout the loudest. They're the ones that are positioned with precision. If you're ready to close the gap between where you are and where you belong, let's talk.</p>
+                <a href="#contact" class="btn-primary">
+                    Book Your Brand Audit Call
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-container">
+            <div class="contact-grid">
+                <div class="contact-info animate-on-scroll">
+                    <span class="section-badge">Get In Touch</span>
+                    <h2>Let's Build Something the Market Can't Ignore.</h2>
+                    <p>If you're serious about changing how your brand is perceived, this is where it starts. I'm selective about the brands I take on because the work requires focus, depth, and commitment from both sides.</p>
+                    <p>Fill out the inquiry form and I'll personally review your submission within 48 hours. If it looks like we're aligned, I'll send you a link to book a discovery call.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Email</h4>
+                                <a href="mailto:debrandstrategist@gmail.com">debrandstrategist@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Instagram</h4>
+                                <a href="https://instagram.com/De_Brandstrategist" target="_blank">@De_Brandstrategist</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>LinkedIn</h4>
+                                <a href="https://linkedin.com/in/debrandstrategist" target="_blank">De_Brandstrategist</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Location</h4>
+                                <p>Working with clients globally</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-social">
+                        <a href="https://instagram.com/De_Brandstrategist" target="_blank" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://linkedin.com/in/debrandstrategist" target="_blank" class="social-link" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                        <a href="https://twitter.com/debrandstrategy" target="_blank" class="social-link" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper animate-on-scroll animate-delay-2">
+                    <h3>Apply to Work Together</h3>
+                    <p>Fill out the form below and I'll personally review your inquiry within 48 hours.</p>
+                    <form class="contact-form" action="https://formspree.io/f/mdapylpn" method="POST" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="business">Your Brand / Business Name *</label>
+                                <input type="text" id="business" name="business" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="website">Website or Social Profile</label>
+                                <input type="url" id="website" name="website" placeholder="https://">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Which engagement interests you? *</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select an option</option>
+                                <option value="Brand Audit & Clarity Session">Brand Audit & Clarity Session</option>
+                                <option value="Full Brand Repositioning">Full Brand Repositioning</option>
+                                <option value="Executive Brand Build">Executive Brand Build</option>
+                                <option value="Ongoing Strategic Advisory">Ongoing Strategic Advisory</option>
+                                <option value="Not sure yet">Not sure yet</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="challenge">What's your biggest brand challenge right now? *</label>
+                            <textarea id="challenge" name="challenge" placeholder="What's not working? What's holding you back? What do you wish was different about how your brand is perceived?" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="timeline">What's your timeline?</label>
+                            <select id="timeline" name="timeline">
+                                <option value="">Select timeline</option>
+                                <option value="Ready to start immediately">Ready to start immediately</option>
+                                <option value="Within the next month">Within the next month</option>
+                                <option value="Within the next 3 months">Within the next 3 months</option>
+                                <option value="Just exploring for now">Just exploring for now</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="found">How did you find me?</label>
+                            <input type="text" id="found" name="found">
+                        </div>
+                        <button type="submit" class="form-submit">Submit Your Inquiry</button>
+                    </form>
+                    <div class="form-success" id="formSuccess">
+                        <div class="form-success-icon">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <h3>Inquiry Received!</h3>
+                        <p>Thank you for reaching out. I'll review your submission and get back to you within 48 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a href="#" class="logo">De_Brandstrategist</a>
+                    <p>I help founders, experts, and ambitious businesses close the gap between how they're seen and how they deserve to be seen.</p>
+                    <p class="footer-tagline">Brand Strategy. Positioning. Perception.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Navigate</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#framework">Method</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#testimonials">Results</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Brand Audit</a></li>
+                        <li><a href="#services">Brand Repositioning</a></li>
+                        <li><a href="#services">Executive Brand Build</a></li>
+                        <li><a href="#services">Strategic Advisory</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:debrandstrategist@gmail.com">debrandstrategist@gmail.com</a></li>
+                        <li><a href="https://instagram.com/De_Brandstrategist" target="_blank">Instagram</a></li>
+                        <li><a href="https://linkedin.com/in/debrandstrategist" target="_blank">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2025 De_Brandstrategist. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://instagram.com/De_Brandstrategist" target="_blank" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/in/debrandstrategist" target="_blank" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="https://twitter.com/debrandstrategy" target="_blank" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.querySelector('.preloader').classList.add('loaded');
+            }, 2000);
+        });
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                mobileToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll animations
+        const animateElements = document.querySelectorAll('.animate-on-scroll');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Form submission handling
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    contactForm.classList.add('hidden');
+                    formSuccess.classList.add('show');
+                    contactForm.reset();
+                } else {
+                    alert('There was a problem submitting your form. Please try again or email directly at debrandstrategist@gmail.com');
+                }
+            })
+            .catch(error => {
+                alert('There was a problem submitting your form. Please try again or email directly at debrandstrategist@gmail.com');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for hero image
+        window.addEventListener('scroll', function() {
+            const heroImage = document.querySelector('.hero-image img');
+            if (heroImage) {
+                const scrolled = window.scrollY;
+                heroImage.style.transform = 'scale(1) translateY(' + (scrolled * 0.1) + 'px)';
+            }
+        });
+
+        // Add subtle animation to stats numbers
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value + (element.dataset.suffix || '');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Trigger number animation when stats are in view
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        if (text.includes('+')) {
+                            stat.dataset.suffix = '+';
+                            animateValue(stat, 0, parseInt(text), 2000);
+                        } else if (text.includes('%')) {
+                            stat.dataset.suffix = '%';
+                            animateValue(stat, 0, parseInt(text), 2000);
+                        } else if (text.includes('x')) {
+                            stat.dataset.suffix = 'x';
+                            animateValue(stat, 0, parseInt(text), 2000);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) {
+            statsObserver.observe(heroStats);
+        }
+
+        // Add hover effect sound (optional, visual feedback)
+        document.querySelectorAll('.btn-primary, .btn-secondary, .service-card, .framework-card').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+        });
+
+        // Image lazy loading with fade effect
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('load', function() {
+                this.style.opacity = '1';
+            });
+            if (img.complete) {
+                img.style.opacity = '1';
+            }
+        });
+
+        // Add floating animation to accent elements
+        const accentBoxes = document.querySelectorAll('.problem-accent-box, .about-experience-badge');
+        let floatDirection = 1;
+        let floatPosition = 0;
+
+        function floatAnimation() {
+            floatPosition += 0.05 * floatDirection;
+            if (floatPosition > 5 || floatPosition < -5) {
+                floatDirection *= -1;
+            }
+            accentBoxes.forEach(box => {
+                box.style.transform = `translateY(${floatPosition}px)`;
+            });
+            requestAnimationFrame(floatAnimation);
+        }
+
+        floatAnimation();
+
+        // Typing effect for hero badge (optional enhancement)
+        const heroBadge = document.querySelector('.hero-badge');
+        if (heroBadge) {
+            const originalText = heroBadge.textContent;
+            heroBadge.textContent = '';
+            let charIndex = 0;
+            
+            setTimeout(() => {
+                const typeInterval = setInterval(() => {
+                    if (charIndex < originalText.length) {
+                        heroBadge.textContent += originalText.charAt(charIndex);
+                        charIndex++;
+                    } else {
+                        clearInterval(typeInterval);
+                    }
+                }, 50);
+            }, 2200);
+        }
+
+        // Add cursor trail effect (subtle)
+        let cursorTrail = [];
+        const trailLength = 5;
+
+        document.addEventListener('mousemove', function(e) {
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.cssText = `
+                position: fixed;
+                width: 8px;
+                height: 8px;
+                background: rgba(198, 169, 107, 0.3);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                left: ${e.clientX - 4}px;
+                top: ${e.clientY - 4}px;
+                transition: opacity 0.5s ease, transform 0.5s ease;
+            `;
+            document.body.appendChild(trail);
+            cursorTrail.push(trail);
+
+            setTimeout(() => {
+                trail.style.opacity = '0';
+                trail.style.transform = 'scale(0)';
+            }, 100);
+
+            setTimeout(() => {
+                trail.remove();
+                cursorTrail = cursorTrail.filter(t => t !== trail);
+            }, 600);
+
+            if (cursorTrail.length > trailLength) {
+                const oldTrail = cursorTrail.shift();
+                oldTrail.remove();
+            }
+        });
+
+        // Console branding
+        console.log('%c De_Brandstrategist ', 'background: #0F4D3A; color: #C6A96B; font-size: 20px; font-weight: bold; padding: 10px 20px;');
+        console.log('%c Brand Strategy | Positioning | Perception ', 'background: #0A1F1A; color: #EDE9E6; font-size: 12px; padding: 5px 15px;');
+    </script>
+</body>
+</html>
